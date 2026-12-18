@@ -659,6 +659,76 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  function createBlockedItemCard({ iconPath, title, subtitle, removeTitle, onRemove }) {
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    const card = document.createElement('div');
+    card.className = 'blocked-item-card';
+
+    const left = document.createElement('div');
+    left.className = 'item-left';
+
+    const iconWrap = document.createElement('div');
+    iconWrap.className = 'item-icon-wrap';
+    const iconSvg = document.createElementNS(SVG_NS, 'svg');
+    iconSvg.setAttribute('viewBox', '0 0 24 24');
+    iconSvg.setAttribute('width', '18');
+    iconSvg.setAttribute('height', '18');
+    iconSvg.setAttribute('fill', 'currentColor');
+    const path = document.createElementNS(SVG_NS, 'path');
+    path.setAttribute('d', iconPath);
+    iconSvg.appendChild(path);
+    iconWrap.appendChild(iconSvg);
+
+    const textInfo = document.createElement('div');
+    textInfo.className = 'item-text-info';
+    const titleEl = document.createElement('div');
+    titleEl.className = 'item-display-title';
+    titleEl.title = title;
+    titleEl.textContent = title;
+    textInfo.appendChild(titleEl);
+
+    if (subtitle) {
+      const subEl = document.createElement('div');
+      subEl.className = 'item-display-sub';
+      subEl.textContent = subtitle;
+      textInfo.appendChild(subEl);
+    }
+
+    left.appendChild(iconWrap);
+    left.appendChild(textInfo);
+
+    const removeBtn = document.createElement('button');
+    removeBtn.type = 'button';
+    removeBtn.className = 'btn-remove-item';
+    removeBtn.title = removeTitle;
+    const closeSvg = document.createElementNS(SVG_NS, 'svg');
+    closeSvg.setAttribute('viewBox', '0 0 24 24');
+    closeSvg.setAttribute('width', '16');
+    closeSvg.setAttribute('height', '16');
+    closeSvg.setAttribute('fill', 'none');
+    closeSvg.setAttribute('stroke', 'currentColor');
+    closeSvg.setAttribute('stroke-width', '2');
+    closeSvg.setAttribute('stroke-linecap', 'round');
+    const line1 = document.createElementNS(SVG_NS, 'line');
+    line1.setAttribute('x1', '18');
+    line1.setAttribute('y1', '6');
+    line1.setAttribute('x2', '6');
+    line1.setAttribute('y2', '18');
+    const line2 = document.createElementNS(SVG_NS, 'line');
+    line2.setAttribute('x1', '6');
+    line2.setAttribute('y1', '6');
+    line2.setAttribute('x2', '18');
+    line2.setAttribute('y2', '18');
+    closeSvg.appendChild(line1);
+    closeSvg.appendChild(line2);
+    removeBtn.appendChild(closeSvg);
+    removeBtn.addEventListener('click', onRemove);
+
+    card.appendChild(left);
+    card.appendChild(removeBtn);
+    return card;
+  }
+
   function renderChannels() {
     channelListEl.innerHTML = '';
     const query = (channelInput.value || '').trim().toLowerCase();
@@ -688,9 +758,6 @@ document.addEventListener('DOMContentLoaded', () => {
     btnClearChannels.style.display = query ? 'none' : 'block';
 
     matched.forEach(({ item, index }) => {
-      const card = document.createElement('div');
-      card.className = 'blocked-item-card';
-
       let mainTitle = '';
       if (item.handle) {
         mainTitle = item.handle.startsWith('@') ? item.handle : '@' + item.handle;
@@ -709,31 +776,12 @@ document.addEventListener('DOMContentLoaded', () => {
       const dateStr = item.addedAt ? new Date(item.addedAt).toLocaleDateString() : '';
       const subText = dateStr ? 'Added ' + dateStr : '';
 
-      const safeTitle = escapeHtml(mainTitle);
-      const safeSub = escapeHtml(subText);
-
-      card.innerHTML = `
-        <div class="item-left">
-          <div class="item-icon-wrap">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-              <path d="M12,12c2.21,0 4,-1.79 4,-4s-1.79,-4 -4,-4 -4,1.79 -4,4 1.79,4 4,4zM12,14c-2.67,0 -8,1.34 -8,4v1c0,0.55 0.45,1 1,1h14c0.55,0 1,-0.45 1,-1v-1c0,-2.66 -5.33,-4 -8,-4z"/>
-            </svg>
-          </div>
-          <div class="item-text-info">
-            <div class="item-display-title" title="${safeTitle}">${safeTitle}</div>
-            <div class="item-display-sub">${safeSub}</div>
-          </div>
-        </div>
-        <button type="button" class="btn-remove-item" title="Unblock channel" data-index="${index}">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
-      `;
-
-      card.querySelector('.btn-remove-item').addEventListener('click', () => {
-        removeChannel(index);
+      const card = createBlockedItemCard({
+        iconPath: 'M12,12c2.21,0 4,-1.79 4,-4s-1.79,-4 -4,-4 -4,1.79 -4,4 1.79,4 4,4zM12,14c-2.67,0 -8,1.34 -8,4v1c0,0.55 0.45,1 1,1h14c0.55,0 1,-0.45 1,-1v-1c0,-2.66 -5.33,-4 -8,-4z',
+        title: mainTitle,
+        subtitle: subText,
+        removeTitle: 'Unblock channel',
+        onRemove: () => removeChannel(index),
       });
 
       channelListEl.appendChild(card);
@@ -870,9 +918,6 @@ document.addEventListener('DOMContentLoaded', () => {
     btnClearVideos.style.display = query ? 'none' : 'block';
 
     matched.forEach(({ item, index }) => {
-      const card = document.createElement('div');
-      card.className = 'blocked-item-card';
-
       const vId = item.videoId || item.id || '';
       const displayTitle = (item.title && item.title.trim()) ? item.title.trim() : vId;
       const dateStr = item.addedAt ? ('Added ' + new Date(item.addedAt).toLocaleDateString()) : '';
@@ -881,31 +926,12 @@ document.addEventListener('DOMContentLoaded', () => {
       if (dateStr) subParts.push(dateStr);
       const subText = subParts.join(' · ');
 
-      const safeTitle = escapeHtml(displayTitle);
-      const safeSub = escapeHtml(subText);
-
-      card.innerHTML = `
-        <div class="item-left">
-          <div class="item-icon-wrap">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-              <path d="M8,6.82v10.36c0,0.79 0.87,1.27 1.54,0.84l8.14,-5.18c0.62,-0.39 0.62,-1.29 0,-1.69L9.54,5.98C8.87,5.55 8,6.03 8,6.82z"/>
-            </svg>
-          </div>
-          <div class="item-text-info">
-            <div class="item-display-title" title="${safeTitle}">${safeTitle}</div>
-            ${safeSub ? `<div class="item-display-sub">${safeSub}</div>` : ''}
-          </div>
-        </div>
-        <button type="button" class="btn-remove-item" title="Unblock video" data-index="${index}">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
-      `;
-
-      card.querySelector('.btn-remove-item').addEventListener('click', () => {
-        removeVideo(index);
+      const card = createBlockedItemCard({
+        iconPath: 'M8,6.82v10.36c0,0.79 0.87,1.27 1.54,0.84l8.14,-5.18c0.62,-0.39 0.62,-1.29 0,-1.69L9.54,5.98C8.87,5.55 8,6.03 8,6.82z',
+        title: displayTitle,
+        subtitle: subText,
+        removeTitle: 'Unblock video',
+        onRemove: () => removeVideo(index),
       });
 
       videoListEl.appendChild(card);
@@ -1023,33 +1049,13 @@ document.addEventListener('DOMContentLoaded', () => {
       const keyword = typeof entry === 'string' ? entry : (entry.keyword || entry.text || '');
       const addedAt = typeof entry === 'object' && entry.addedAt ? entry.addedAt : null;
       const dateStr = addedAt ? ('Added ' + new Date(addedAt).toLocaleDateString()) : '';
-      const safeKeyword = escapeHtml(keyword);
-      const safeSub = escapeHtml(dateStr);
 
-      const card = document.createElement('div');
-      card.className = 'blocked-item-card';
-      card.innerHTML = `
-        <div class="item-left">
-          <div class="item-icon-wrap">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-              <path d="M5,5c-0.55,0 -1,0.45 -1,1s0.45,1 1,1h6v11c0,0.55 0.45,1 1,1s1,-0.45 1,-1V7h6c0.55,0 1,-0.45 1,-1s-0.45,-1 -1,-1H5z"/>
-            </svg>
-          </div>
-          <div class="item-text-info">
-            <div class="item-display-title" title="${safeKeyword}">${safeKeyword}</div>
-            ${safeSub ? `<div class="item-display-sub">${safeSub}</div>` : ''}
-          </div>
-        </div>
-        <button type="button" class="btn-remove-item" title="Remove keyword" data-index="${index}">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
-      `;
-
-      card.querySelector('.btn-remove-item').addEventListener('click', () => {
-        removeTitle(index);
+      const card = createBlockedItemCard({
+        iconPath: 'M5,5c-0.55,0 -1,0.45 -1,1s0.45,1 1,1h6v11c0,0.55 0.45,1 1,1s1,-0.45 1,-1V7h6c0.55,0 1,-0.45 1,-1s-0.45,-1 -1,-1H5z',
+        title: keyword,
+        subtitle: dateStr,
+        removeTitle: 'Remove keyword',
+        onRemove: () => removeTitle(index),
       });
 
       titleListEl.appendChild(card);

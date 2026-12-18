@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "DeSocial - Block YouTube Shorts, Feeds & Channels",
+  "name": "DeSocial - Block YouTube Shorts & Channels",
   "version": "1.0.0",
   "description": "Hide YouTube thumbnails, channels, shorts, feeds, suggestions, distractions, comments & many more for a clean & focused experience.",
   "homepage_url": "https://github.com/RohanGuchhait/DeSocial-Extension",
@@ -76,7 +76,12 @@
   "browser_specific_settings": {
     "gecko": {
       "id": "desocial@opensource.app",
-      "strict_min_version": "128.0"
+      "strict_min_version": "128.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
     }
   }
 }
