@@ -1,0 +1,34 @@
+/* Search Annoyances */
+.adaptive-feed-item.item.YtmCompactRadioRendererHost {
+  display: none !important;
+}
+
+
+/* Watch Card */
+ytm-universal-watch-card-renderer {
+  display: none !important;
+}
+
+
+/* Episodes */
+.item.YtmCompactShowRendererHost {
+  display: none !important;
+}
+
+
+
+/* Desktop */
+
+/* Watch Card */
+#secondary.ytd-two-column-search-results-renderer,
+ytd-secondary-search-container-renderer,
+ytd-universal-watch-card-renderer {
+  display: none !important;
+}
+
+/* Watch Card Gap Filling */
+ytd-two-column-search-results-renderer #primary.ytd-two-column-search-results-renderer {
+  max-width: 100% !important;
+  width: 100% !important;
+  flex: 1 1 100% !important;
+}

@@ -1,0 +1,56 @@
+/* Home Video- Posts, Watch Again, Playables, Explore */
+.rich-section-content {
+  display: none !important;
+}
+
+/* Home Explore */
+.rich-grid-sticky-header.rich-grid-renderer-header {
+  display: none !important;
+}
+
+/* Video Explore */
+.chip-bar-contents {
+  display: none !important;
+}
+
+/* Full Screen More Video */
+ytm-fullscreen-related-videos-entry-point-view-model {
+  display: none !important;
+}
+
+/* Channel Home */
+ytm-shelf-renderer.vertical-shelf-separators {
+  display: none !important;
+}
+
+
+
+
+/* Desktop */
+
+/* Channel Home */
+.ytd-item-section-renderer.style-scope>.ytd-shelf-renderer.style-scope {
+  display: none !important;
+}
+
+/* More from youtube Sidebar */
+#sections>ytd-guide-section-renderer:has(a[href*="music.youtube.com"]),
+#sections>ytd-guide-section-renderer:has(a[href*="youtubekids.com"]),
+#sections>ytd-guide-section-renderer:has(a[href*="/premium"]) {
+  display: none !important;
+}
+
+/* Notification */
+ytd-notification-topbar-button-renderer.ytd-masthead.style-scope {
+  display: none !important;
+}
+
+/* End Screen */
+a.ytp-suggestion-set.ytp-modern-videowall-still {
+  display: none !important;
+}
+
+/* Home Related Videos */
+ytd-rich-section-renderer.ytd-rich-grid-renderer.style-scope>.ytd-rich-section-renderer.style-scope {
+  display: none !important;
+}

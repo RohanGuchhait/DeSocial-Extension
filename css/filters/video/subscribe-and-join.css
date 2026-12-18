@@ -1,0 +1,24 @@
+/* Subscribe */
+.slim-subscribe-button {
+  display: none !important;
+}
+
+/* Subscribe old */
+.slim-owner-subscribe-button {
+  display: none !important;
+}
+
+
+
+
+/* Desktop */
+
+/* Subscribe */
+#subscribe-button>.ytd-watch-metadata.style-scope {
+  display: none !important;
+}
+
+/* Join */
+#sponsor-button {
+  display: none !important;
+}

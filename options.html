@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DeSocial - Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+
+<body>
+  <div class="app-container">
+    <!-- Sidebar / Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-text">
+          <h1><img src="icons/icon.svg" alt="DeSocial" class="brand-logo"><span class="brand-name">DeSocial</span></h1>
+        </div>
+        <a class="brand-github" id="link-github" href="https://github.com/" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+          </svg>
+        </a>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-item active" data-tab="distractions" title="Distractions">
+          <svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+            <path d="M10 18h4v-2h-4v2zM3 6v2h18V6H3zm3 7h12v-2H6v2z" />
+          </svg>
+          <span class="nav-label">Distractions</span>
+        </button>
+        <button class="nav-item" data-tab="customization" title="Customization">
+          <svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+            <path
+              d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z" />
+          </svg>
+          <span class="nav-label">Customization</span>
+        </button>
+        <button class="nav-item" data-tab="content_blocker" title="Content Blocker">
+          <svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+            <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-1 6h2v6h-2V7zm0 8h2v2h-2v-2z" />
+          </svg>
+          <span class="nav-label">Content Blocker</span>
+        </button>
+      </nav>
+
+      <!-- DeSocial Score Card (Desktop Only) -->
+      <div class="sidebar-score-card">
+        <div class="score-card-header">
+          <span class="score-title">DeSocial Score</span>
+          <span id="desocial-score-points" class="score-points">0 / 150</span>
+        </div>
+        <div class="score-progress-bar-bg">
+          <div id="score-progress-bar-fill" class="score-progress-bar-fill" style="width: 0%;"></div>
+        </div>
+        <div class="score-card-footer">
+          <div id="desocial-score-tier" class="score-tier-info">
+            <span id="tier-icon" class="tier-dot"></span>
+            <span id="tier-label">Distracted</span>
+          </div>
+          <span id="desocial-score-percent" class="score-percent">0%</span>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <p>Available on Mobile &amp; Desktop</p>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Section Tabs -->
+      <div class="content-body">
+
+        <!-- Distractions Section -->
+        <section id="tab-distractions" class="tab-content active">
+          <div class="section-header">
+            <div class="header-info">
+              <h2>Distractions</h2>
+            </div>
+            <div class="header-toggle-area">
+              <button type="button" class="header-action-pill" id="btn-preset-distractions" aria-pressed="false">
+                <span class="pill-label">Recommended</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="cards-grid">
+            <div class="filter-card" data-key="distractions_shorts">
+              <div class="card-info">
+                <h3>Shorts</h3>
+                <p>Hide Shorts from everywhere.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="distractions_shorts">
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="filter-card" data-key="distractions_recommendation_basic">
+              <div class="card-info">
+                <div class="card-title-row">
+                  <h3>Recommendations (Basic)</h3>
+                  <button type="button" class="warn-badge" data-warn-msg="Mixes and Episodes do not hide on Desktop." aria-label="Warning details">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+                      <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z" />
+                    </svg>
+                  </button>
+                </div>
+                <p>Hide basic suggestions, posts and mixes.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="distractions_recommendation_basic">
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="filter-card" data-key="distractions_recommendation_advance">
+              <div class="card-info">
+                <h3>Recommendations (Advance)</h3>
+                <p>Hide recommendations on video pages.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="distractions_recommendation_advance">
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="filter-card" data-key="clean_video_thumbnails">
+              <div class="card-info">
+                <h3>Clean Video Thumbnails</h3>
+                <p>Show real frames from the video.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="clean_video_thumbnails">
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="filter-card" data-key="distractions_home">
+              <div class="card-info">
+                <h3>Home</h3>
+                <p>Hide the Home page feed.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="distractions_home">
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="filter-card" data-key="distractions_comment">
+              <div class="card-info">
+                <h3>Comments</h3>
+                <p>Hide the comments section on videos.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="distractions_comment">
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="filter-card" data-key="distractions_live_chat" data-platform="desktop">
+              <div class="card-info">
+                <h3>Live Chat</h3>
+                <p>Hide live chat on live videos.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="distractions_live_chat">
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="filter-card" data-key="distractions_auto_play">
+              <div class="card-info">
+                <div class="card-title-row">
+                  <h3>Auto Play</h3>
+                  <button type="button" class="warn-badge" data-warn-msg="Stopping autoplay does not work on Mobile." aria-label="Warning details">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+                      <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z" />
+                    </svg>
+                  </button>
+                </div>
+                <p>Hide and stop autoplay.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="distractions_auto_play">
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="filter-card" data-key="distractions_search_recommendations">
+              <div class="card-info">
+                <h3>Search Recommendations</h3>
+                <p>Hide search recommendations.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="distractions_search_recommendations">
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="filter-card" data-key="others_bottom_navigation" data-platform="mobile">
+              <div class="card-info">
+                <h3>Bottom Navigation</h3>
+                <p>Hide the bottom navigation bar.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="others_bottom_navigation">
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="filter-card" data-key="distractions_redirect_subscriptions">
+              <div class="card-info">
+                <h3>Redirect to Subscriptions</h3>
+                <p>Automatically go to the Subscriptions feed.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="distractions_redirect_subscriptions">
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="filter-card" data-key="distractions_redirect_channel_videos">
+              <div class="card-info">
+                <h3>Redirect to Channel Videos</h3>
+                <p>Automatically go to the Videos section.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="distractions_redirect_channel_videos">
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- Customization Combined Section -->
+        <section id="tab-customization" class="tab-content">
+          <div class="section-header">
+            <div class="header-info">
+              <h2>Customization</h2>
+            </div>
+            <div class="header-toggle-area">
+              <button type="button" class="header-action-pill" id="btn-preset-customization" aria-pressed="false">
+                <span class="pill-label">Recommended</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Section 1: Channel Page -->
+          <div class="customization-group">
+            <h3 class="group-title">Channel Page</h3>
+            <div class="cards-grid">
+              <div class="filter-card" data-key="channel_banner">
+                <div class="card-info">
+                  <h3>Channel Banner</h3>
+                  <p>Hide channel banner art.</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="channel_banner">
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <div class="filter-card" data-key="channel_about">
+                <div class="card-info">
+                  <h3>About</h3>
+                  <p>Hide channel bio and links.</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="channel_about">
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <div class="filter-card" data-key="channel_subscribe">
+                <div class="card-info">
+                  <div class="card-title-row">
+                    <h3>Subscribe and Join</h3>
+                    <button type="button" class="warn-badge" data-warn-msg="On Mobile this also hides the About section and channel links." aria-label="Warning details">
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+                        <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z" />
+                      </svg>
+                    </button>
+                  </div>
+                  <p>Hide Subscribe and Join buttons.</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="channel_subscribe">
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 2: Video Page -->
+          <div class="customization-group">
+            <h3 class="group-title">Video Page</h3>
+            <div class="cards-grid">
+              <div class="filter-card" data-key="video_buttons">
+                <div class="card-info">
+                  <h3>Buttons</h3>
+                  <p>Hide Like, Dislike and more.</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="video_buttons">
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <div class="filter-card" data-key="video_subscribe_and_join">
+                <div class="card-info">
+                  <h3>Subscribe and Join</h3>
+                  <p>Hide Subscribe and Join buttons.</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="video_subscribe_and_join">
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <div class="filter-card" data-key="video_previous_next" data-platform="mobile">
+                <div class="card-info">
+                  <h3>Previous and Next Play</h3>
+                  <p>Hide Next and Previous video controls.</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="video_previous_next">
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <div class="filter-card" data-key="video_description" data-platform="desktop">
+                <div class="card-info">
+                  <h3>Description</h3>
+                  <p>Hide video description.</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="video_description">
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 3: Advance Customization -->
+          <div class="customization-group">
+            <h3 class="group-title">Advance Customization</h3>
+            <div class="cards-grid">
+              <div class="filter-card" data-key="advance_search_row" data-platform="desktop">
+                <div class="card-info">
+                  <div class="card-title-row">
+                    <h3>Grid Style View</h3>
+                    <button type="button" class="warn-badge" data-warn-msg="Also removes Shorts from the Search page." aria-label="Warning details">
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+                        <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z" />
+                      </svg>
+                    </button>
+                  </div>
+                  <p>Display search results in a grid layout.</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="advance_search_row">
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <div class="filter-card" data-key="others_minimalist_basic">
+                <div class="card-info">
+                  <h3>Minimalist (Basic)</h3>
+                  <p>Basic UI cleanup for a cleaner YouTube.</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="others_minimalist_basic">
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <div class="filter-card" data-key="others_minimalist_advance">
+                <div class="card-info">
+                  <h3>Minimalist (Advance)</h3>
+                  <p>Hide Voice Search, Create, and the menu.</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="others_minimalist_advance">
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- Content Blocker Section -->
+        <section id="tab-content_blocker" class="tab-content">
+          <div class="section-header">
+            <div class="header-info">
+              <h2>Content Blocker</h2>
+            </div>
+            <div class="header-toggle-area">
+              <button type="button" class="header-action-pill" id="btn-content-blocker-master" aria-pressed="false">
+                <span class="pill-label">Disabled</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="blocker-tabs-container">
+            <div class="blocker-subtabs">
+              <button type="button" class="subtab-btn active" data-subtab="channel">
+                <svg class="subtab-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                  <path d="M12,12c2.21,0 4,-1.79 4,-4s-1.79,-4 -4,-4 -4,1.79 -4,4 1.79,4 4,4zM12,14c-2.67,0 -8,1.34 -8,4v1c0,0.55 0.45,1 1,1h14c0.55,0 1,-0.45 1,-1v-1c0,-2.66 -5.33,-4 -8,-4z" />
+                </svg>
+                <span>Channels</span>
+              </button>
+              <button type="button" class="subtab-btn" data-subtab="video">
+                <svg class="subtab-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                  <path d="M8,6.82v10.36c0,0.79 0.87,1.27 1.54,0.84l8.14,-5.18c0.62,-0.39 0.62,-1.29 0,-1.69L9.54,5.98C8.87,5.55 8,6.03 8,6.82z" />
+                </svg>
+                <span>Videos</span>
+              </button>
+              <button type="button" class="subtab-btn" data-subtab="title">
+                <svg class="subtab-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                  <path d="M5,5c-0.55,0 -1,0.45 -1,1s0.45,1 1,1h6v11c0,0.55 0.45,1 1,1s1,-0.45 1,-1V7h6c0.55,0 1,-0.45 1,-1s-0.45,-1 -1,-1H5z" />
+                </svg>
+                <span>Titles</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Sub-Tab 1: Channel Blocker -->
+          <div id="subtab-channel-content" class="subtab-panel active">
+            <div class="blocker-action-card">
+              <div class="blocker-input-row">
+                <div class="input-wrapper">
+                  <input type="text" id="channel-input" class="blocker-input"
+                    placeholder="@handle, channel URL, or name" spellcheck="false"
+                    autocomplete="off">
+                </div>
+                <button type="button" id="btn-add-channel" class="btn-block-action" title="Block Channel" aria-label="Block Channel">
+                  <svg class="btn-plus-icon" viewBox="0 0 24 24" width="18" height="18" fill="none"
+                    stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Blocked Channels List Container -->
+            <div class="blocked-list-section">
+              <div class="list-section-header">
+                <div class="list-title-wrap">
+                  <h3>Blocked Channels</h3>
+                  <span id="channel-count-badge" class="count-badge">0</span>
+                </div>
+                <button type="button" id="btn-clear-channels" class="btn-clear-all" style="display: none;">Clear
+                  all</button>
+              </div>
+
+              <p id="channel-empty-state" class="blocker-empty-text">No blocked channels yet.
+Block from YouTube's 3-dot menu or add above.</p>
+
+              <div id="channel-list" class="blocked-items-grid"></div>
+            </div>
+          </div>
+
+          <!-- Sub-Tab 2: Video Blocker -->
+          <div id="subtab-video-content" class="subtab-panel">
+            <div class="blocker-action-card">
+              <div class="blocker-input-row">
+                <div class="input-wrapper">
+                  <input type="text" id="video-input" class="blocker-input"
+                    placeholder="Video URL or 11-character ID" spellcheck="false"
+                    autocomplete="off">
+                </div>
+                <button type="button" id="btn-add-video" class="btn-block-action" title="Block Video" aria-label="Block Video">
+                  <svg class="btn-plus-icon" viewBox="0 0 24 24" width="18" height="18" fill="none"
+                    stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Blocked Videos List Container -->
+            <div class="blocked-list-section">
+              <div class="list-section-header">
+                <div class="list-title-wrap">
+                  <h3>Blocked Videos</h3>
+                  <span id="video-count-badge" class="count-badge">0</span>
+                </div>
+                <button type="button" id="btn-clear-videos" class="btn-clear-all" style="display: none;">Clear
+                  all</button>
+              </div>
+
+              <p id="video-empty-state" class="blocker-empty-text">No blocked videos yet.
+Block from YouTube's 3-dot menu or add above.</p>
+
+              <div id="video-list" class="blocked-items-grid"></div>
+            </div>
+          </div>
+
+          <div id="subtab-title-content" class="subtab-panel">
+            <div class="blocker-action-card">
+              <div class="blocker-input-row">
+                <div class="input-wrapper">
+                  <input type="text" id="title-input" class="blocker-input"
+                    placeholder="Keyword in video title" spellcheck="false"
+                    autocomplete="off">
+                </div>
+                <button type="button" id="btn-add-title" class="btn-block-action" title="Block Keyword" aria-label="Block Keyword">
+                  <svg class="btn-plus-icon" viewBox="0 0 24 24" width="18" height="18" fill="none"
+                    stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="blocked-list-section">
+              <div class="list-section-header">
+                <div class="list-title-wrap">
+                  <h3>Blocked Titles</h3>
+                  <span id="title-count-badge" class="count-badge">0</span>
+                </div>
+                <button type="button" id="btn-clear-titles" class="btn-clear-all" style="display: none;">Clear
+                  all</button>
+              </div>
+
+              <p id="title-empty-state" class="blocker-empty-text">No blocked title keywords yet.
+Add a word or phrase above to hide matching videos.</p>
+
+              <div id="title-list" class="blocked-items-grid"></div>
+            </div>
+          </div>
+
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <div id="desocial-dialog-backdrop" class="dialog-backdrop" aria-hidden="true">
+    <div class="dialog-card" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+      <h3 id="dialog-title" class="dialog-title"></h3>
+      <p id="dialog-message" class="dialog-message"></p>
+      <div class="dialog-actions">
+        <button type="button" id="dialog-btn-negative" class="dialog-btn"></button>
+        <button type="button" id="dialog-btn-positive" class="dialog-btn dialog-btn-primary"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="scoring-config.js"></script>
+  <script src="options.js"></script>
+</body>
+
+</html>

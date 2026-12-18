@@ -1,0 +1,15 @@
+/* Full Screen */
+#panels-full-bleed-container {
+  display: none !important;
+}
+
+/* Video */
+#chat {
+  display: none !important;
+}
+
+/* Filling Gap of Description */
+#teaser-carousel {
+  display: none !important;
+}
+

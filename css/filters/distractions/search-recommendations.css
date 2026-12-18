@@ -1,0 +1,11 @@
+/* Search Recommendations */
+.yt-searchbox-suggestions-container.ytSearchboxComponentSuggestionsContainerDark.ytSearchboxComponentSuggestionsContainer {
+  display: none !important;
+}
+
+/* Desktop */
+
+/* search */
+.ytSearchboxComponentSuggestionsContainer {
+  display: none !important;
+}

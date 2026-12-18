@@ -1,0 +1,23 @@
+/* Home */
+ytm-single-column-browse-results-renderer div[tab-identifier="FEwhat_to_watch"] {
+  display: none !important;
+}
+
+
+
+/* Desktop */
+
+/* Home */
+ytd-browse[page-subtype="home"] ytd-rich-grid-renderer {
+  display: none !important;
+}
+
+/* Sidebar */
+ytd-guide-entry-renderer:has(a[title="Home"]) {
+  display: none !important;
+}
+
+/* Mini Sidebar */
+ytd-mini-guide-entry-renderer:has(a[href="/"]) {
+  display: none !important;
+}

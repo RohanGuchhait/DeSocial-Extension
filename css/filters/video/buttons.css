@@ -1,0 +1,20 @@
+/* Buttons */
+button-view-model.slim_video_action_bar_renderer_button.ytSpecButtonViewModelHost,
+.slim_video_action_bar_renderer_button.ytLikeButtonViewModelHost,
+.slim_video_action_bar_renderer_button.ytDislikeButtonViewModelHost {
+  display: none !important;
+}
+
+/* Buttons old */
+.slim_video_action_bar_renderer_button.ytSegmentedLikeDislikeButtonViewModelHost {
+  display: none !important;
+}
+
+
+
+
+
+/* Desktop */
+#menu>.ytd-watch-metadata.style-scope {
+  display: none !important;
+}

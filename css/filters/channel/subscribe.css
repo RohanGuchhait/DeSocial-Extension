@@ -1,0 +1,19 @@
+/* About, Link, Subscribe */
+.ytPageHeaderViewModelContent>div.ytPageHeaderViewModelHeadlineInfo {
+  display: none !important;
+}
+
+
+
+
+/* Desktop */
+
+/* Subscribe */
+.ytSubscribeButtonViewModelContainer {
+  display: none !important;
+}
+
+/* Join */
+div.ytFlexibleActionsViewModelAction>.ytSpecButtonViewModelHost {
+  display: none !important;
+}

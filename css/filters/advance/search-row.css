@@ -1,0 +1,467 @@
+/* Multi-column grid layout for desktop YouTube search results */
+
+@media (min-width: 821px) {
+  /* Expand search results container across the page like Subscriptions */
+  ytd-two-column-search-results-renderer {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    padding: 0 24px !important;
+    box-sizing: border-box !important;
+  }
+
+  ytd-two-column-search-results-renderer #primary.ytd-two-column-search-results-renderer {
+    max-width: 100% !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    flex: 1 1 100% !important;
+  }
+
+  /* Multi-column seamless continuous grid for search result cards */
+  ytd-two-column-search-results-renderer ytd-item-section-renderer.ytd-section-list-renderer,
+  ytd-two-column-search-results-renderer #contents.ytd-item-section-renderer {
+    display: contents !important;
+  }
+
+  /* Crucial: Hide all non-card children of ytd-item-section-renderer (#header, #spinner) so they never occupy grid cells */
+  ytd-two-column-search-results-renderer ytd-item-section-renderer > :not(#contents) {
+    display: none !important;
+  }
+
+  ytd-two-column-search-results-renderer ytd-section-list-renderer #contents.ytd-section-list-renderer {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)) !important;
+    gap: 24px 16px !important;
+    grid-auto-flow: dense !important;
+    align-items: start !important;
+    margin-top: 24px !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Completely remove all search shelves, Shorts shelves, horizontal carousels, and ads that break vertical row spacing */
+  ytd-two-column-search-results-renderer :is(
+    ytd-shelf-renderer,
+    ytd-reel-shelf-renderer,
+    ytd-horizontal-card-list-renderer,
+    grid-shelf-view-model,
+    ytd-ad-slot-renderer,
+    ytd-in-feed-ad-layout-renderer,
+    ytd-search-pyv-renderer,
+    ytd-promoted-sparkles-web-renderer,
+    ytd-promoted-video-renderer
+  ) {
+    display: none !important;
+  }
+
+  /* Spelling correction banners only (Did you mean...) */
+  ytd-two-column-search-results-renderer :is(yt-showing-results-for-renderer, yt-did-you-mean-renderer) {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+
+  /* Center continuation loading spinner across the full grid */
+  ytd-two-column-search-results-renderer ytd-continuation-item-renderer {
+    grid-column: 1 / -1 !important;
+    display: flex !important;
+    justify-content: center !important;
+    width: 100% !important;
+    margin: 24px auto !important;
+  }
+
+  /* Channel card in grid */
+  ytd-two-column-search-results-renderer ytd-channel-renderer {
+    grid-column: span 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 8px 0 16px 0 !important;
+    box-sizing: border-box !important;
+    border-bottom: none !important;
+  }
+
+  ytd-two-column-search-results-renderer ytd-channel-renderer #content-section {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    text-align: center !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Channel Avatar */
+  ytd-two-column-search-results-renderer ytd-channel-renderer #avatar-section {
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    margin: 8px 0 12px 0 !important;
+    padding: 0 !important;
+    flex: 0 0 auto !important;
+  }
+
+  ytd-two-column-search-results-renderer ytd-channel-renderer #avatar-section #avatar {
+    width: 110px !important;
+    height: 110px !important;
+    display: block !important;
+    border-radius: 50% !important;
+    overflow: hidden !important;
+    margin: 0 auto !important;
+  }
+
+  ytd-two-column-search-results-renderer ytd-channel-renderer #avatar-section yt-img-shadow,
+  ytd-two-column-search-results-renderer ytd-channel-renderer #avatar-section img {
+    width: 110px !important;
+    height: 110px !important;
+    border-radius: 50% !important;
+    object-fit: cover !important;
+    display: block !important;
+  }
+
+  /* Channel Info (Title, Handle/Subs, Subscribe button) */
+  ytd-two-column-search-results-renderer ytd-channel-renderer #info-section {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    text-align: center !important;
+  }
+
+  ytd-two-column-search-results-renderer ytd-channel-renderer #main-link {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-decoration: none !important;
+    width: 100% !important;
+  }
+
+  ytd-two-column-search-results-renderer ytd-channel-renderer #info {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    padding: 0 !important;
+    width: 100% !important;
+  }
+
+  /* Channel Name */
+  ytd-two-column-search-results-renderer ytd-channel-renderer #channel-title {
+    font-size: 1.4rem !important;
+    line-height: 2rem !important;
+    font-weight: 500 !important;
+    color: var(--yt-spec-text-primary, #f1f1f1) !important;
+    margin: 4px 0 2px 0 !important;
+    text-align: center !important;
+    display: flex !important;
+    justify-content: center !important;
+    width: 100% !important;
+  }
+
+  ytd-two-column-search-results-renderer ytd-channel-renderer #channel-title #container {
+    justify-content: center !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+
+  ytd-two-column-search-results-renderer ytd-channel-renderer #channel-title #text {
+    text-align: center !important;
+  }
+
+  /* Channel Metadata (@handle • subscribers) */
+  ytd-two-column-search-results-renderer ytd-channel-renderer #metadata {
+    font-size: 1.2rem !important;
+    line-height: 1.6rem !important;
+    color: var(--yt-spec-text-secondary, #aaa) !important;
+    margin: 2px 0 10px 0 !important;
+    text-align: center !important;
+    display: flex !important;
+    justify-content: center !important;
+    flex-wrap: wrap !important;
+    gap: 4px !important;
+  }
+
+  /* Hide Channel Description Snippet */
+  ytd-two-column-search-results-renderer ytd-channel-renderer #description {
+    display: none !important;
+  }
+
+  /* Subscribe Button Centered */
+  ytd-two-column-search-results-renderer ytd-channel-renderer #buttons {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    align-self: center !important;
+    margin: 6px 0 0 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+  }
+
+  ytd-two-column-search-results-renderer ytd-channel-renderer #buttons ytd-subscribe-button-renderer {
+    margin: 0 auto !important;
+  }
+
+  /* Playlist & Radio Mix cards in grid */
+  ytd-two-column-search-results-renderer :is(ytd-playlist-renderer, ytd-radio-renderer) {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    box-sizing: border-box !important;
+    grid-column: span 1 !important;
+  }
+
+  ytd-two-column-search-results-renderer :is(ytd-playlist-renderer, ytd-radio-renderer) ytd-playlist-thumbnail {
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+    position: relative !important;
+    padding-top: 56.25% !important;
+    height: 0 !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+  }
+
+  ytd-two-column-search-results-renderer :is(ytd-playlist-renderer, ytd-radio-renderer) ytd-playlist-thumbnail a {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  /* Video card container */
+  ytd-two-column-search-results-renderer ytd-video-renderer {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: block !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Dismissible inner wrapper */
+  ytd-two-column-search-results-renderer #dismissible.ytd-video-renderer {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* 16:9 thumbnail container using padding-top to prevent height collapse */
+  ytd-two-column-search-results-renderer ytd-video-renderer ytd-thumbnail {
+    display: block !important;
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+    position: relative !important;
+    padding-top: 56.25% !important;
+    height: 0 !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+    background-color: rgba(255, 255, 255, 0.08) !important;
+  }
+
+  ytd-two-column-search-results-renderer ytd-video-renderer ytd-thumbnail a#thumbnail {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  ytd-two-column-search-results-renderer ytd-video-renderer ytd-thumbnail img,
+  ytd-two-column-search-results-renderer ytd-video-renderer ytd-thumbnail yt-image {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    display: block !important;
+    border-radius: 12px !important;
+  }
+
+  /* Ensure overlays cover the thumbnail */
+  ytd-two-column-search-results-renderer ytd-video-renderer ytd-thumbnail #overlays {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    pointer-events: none !important;
+  }
+
+  /* Duration overlay badge (e.g. 7:12) */
+  ytd-two-column-search-results-renderer ytd-video-renderer ytd-thumbnail-overlay-time-status-renderer {
+    position: absolute !important;
+    bottom: 6px !important;
+    right: 6px !important;
+    z-index: 10 !important;
+  }
+
+  /* Video metadata grid */
+  ytd-two-column-search-results-renderer ytd-video-renderer .text-wrapper {
+    display: grid !important;
+    grid-template-columns: 36px 1fr !important;
+    grid-template-areas:
+      "avatar title"
+      "avatar channel"
+      "avatar metadata"
+      ". badges" !important;
+    column-gap: 12px !important;
+    row-gap: 3px !important;
+    margin-top: 12px !important;
+    margin-left: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Promote children of #meta and #channel-info into the grid */
+  ytd-two-column-search-results-renderer ytd-video-renderer #meta,
+  ytd-two-column-search-results-renderer ytd-video-renderer #channel-info {
+    display: contents !important;
+  }
+
+  /* Avatar on the left */
+  ytd-two-column-search-results-renderer ytd-video-renderer #avatar-link,
+  ytd-two-column-search-results-renderer ytd-video-renderer #channel-info #avatar-link {
+    grid-area: avatar !important;
+    width: 36px !important;
+    height: 36px !important;
+    align-self: start !important;
+    margin-top: 2px !important;
+    display: block !important;
+    border-radius: 50% !important;
+    overflow: hidden !important;
+  }
+
+  ytd-two-column-search-results-renderer ytd-video-renderer #avatar-link yt-img-shadow,
+  ytd-two-column-search-results-renderer ytd-video-renderer #avatar-link img {
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 50% !important;
+    display: block !important;
+    object-fit: cover !important;
+  }
+
+  /* Video title and 3-dot menu on top-right */
+  ytd-two-column-search-results-renderer ytd-video-renderer #title-wrapper {
+    grid-area: title !important;
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: space-between !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  ytd-two-column-search-results-renderer ytd-video-renderer h3.title-and-badge {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    margin: 0 4px 0 0 !important;
+    padding: 0 !important;
+  }
+
+  ytd-two-column-search-results-renderer ytd-video-renderer #video-title {
+    font-size: 1.4rem !important;
+    line-height: 2rem !important;
+    font-weight: 500 !important;
+    max-height: 4rem !important;
+    -webkit-line-clamp: 2 !important;
+    display: -webkit-box !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: normal !important;
+    color: var(--yt-spec-text-primary, #f1f1f1) !important;
+  }
+
+  /* 3-dot menu button */
+  ytd-two-column-search-results-renderer ytd-video-renderer ytd-menu-renderer {
+    flex-shrink: 0 !important;
+    margin-top: -2px !important;
+  }
+
+  /* Channel name in middle-right */
+  ytd-two-column-search-results-renderer ytd-video-renderer ytd-channel-name#channel-name,
+  ytd-two-column-search-results-renderer ytd-video-renderer #channel-info ytd-channel-name {
+    grid-area: channel !important;
+    font-size: 1.2rem !important;
+    line-height: 1.6rem !important;
+    color: var(--yt-spec-text-secondary, #aaa) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  ytd-two-column-search-results-renderer ytd-video-renderer ytd-channel-name a {
+    color: var(--yt-spec-text-secondary, #aaa) !important;
+  }
+
+  /* Views and upload time at bottom-right */
+  ytd-two-column-search-results-renderer ytd-video-renderer ytd-video-meta-block {
+    grid-area: metadata !important;
+    font-size: 1.2rem !important;
+    line-height: 1.6rem !important;
+    color: var(--yt-spec-text-secondary, #aaa) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  ytd-two-column-search-results-renderer ytd-video-renderer ytd-video-meta-block #metadata-line {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 4px !important;
+  }
+
+  /* Badges (New, 4K, etc.) */
+  ytd-two-column-search-results-renderer ytd-video-renderer #badges {
+    grid-area: badges !important;
+    margin-top: 2px !important;
+  }
+
+  /* Hide messy clutter not found in Subscriptions grid */
+  ytd-two-column-search-results-renderer ytd-video-renderer #description-text,
+  ytd-two-column-search-results-renderer ytd-video-renderer .metadata-snippet-container,
+  ytd-two-column-search-results-renderer ytd-video-renderer .metadata-snippet-container-one-line,
+  ytd-two-column-search-results-renderer ytd-video-renderer ytd-expandable-metadata-renderer {
+    display: none !important;
+  }
+
+  /* Shorts Main (Search Page only) */
+  ytd-two-column-search-results-renderer grid-shelf-view-model.ytd-item-section-renderer.ytGridShelfViewModelHost {
+    display: none !important;
+  }
+
+  /* Shorts Video Type (Search Page only) */
+  ytd-two-column-search-results-renderer ytd-video-renderer:has(span[aria-label*="Shorts"]) {
+    display: none !important;
+  }
+}

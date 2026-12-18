@@ -1,0 +1,18 @@
+/* About */
+.ytPageHeaderViewModelBannerContainer {
+  display: none !important;
+}
+
+/* Link */
+.ytAttributionViewModelHost.ytPageHeaderViewModelAttribution {
+  display: none !important;
+}
+
+
+
+/* Desktop */
+
+/* About */
+.ytDescriptionPreviewViewModelClickable.ytPageHeaderViewModelDescription.ytDescriptionPreviewViewModelHost {
+  display: none !important;
+}

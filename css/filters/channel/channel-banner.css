@@ -1,0 +1,14 @@
+/* Channel Banner */
+.ytPageHeaderViewModelBannerContainer {
+  display: none !important;
+}
+
+
+
+
+/* Desktop */
+
+/* Channel Banner */
+#page-header-banner {
+  display: none !important;
+}

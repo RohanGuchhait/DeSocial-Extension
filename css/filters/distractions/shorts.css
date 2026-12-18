@@ -1,0 +1,79 @@
+/* Channel tab */
+[tab-title="Shorts"] {
+  display: none !important;
+}
+
+/* Channel Home */
+ytm-reel-shelf-renderer {
+  display: none !important;
+}
+
+/* Video type */
+.big-shorts-singleton {
+  display: none !important;
+}
+
+/* Main */
+grid-shelf-view-model.item.ytGridShelfViewModelHost {
+  display: none !important;
+}
+
+/* Bottom Bar Late*/
+ytm-pivot-bar-item-renderer:has(.pivot-shorts) {
+  display: none !important;
+}
+
+/* Bottom Bar Fast*/
+ytm-pivot-bar-renderer:has(.pivot-bar-item-tab) ytm-pivot-bar-item-renderer:nth-child(2) {
+  display: none !important;
+}
+
+/* Home */
+.ytGridShelfViewModelHost {
+  display: none !important;
+}
+
+
+
+/* Desktop */
+
+/* Main */
+grid-shelf-view-model.ytd-item-section-renderer.ytGridShelfViewModelHost {
+  display: none !important;
+}
+
+/* Video Type */
+ytd-video-renderer:has(span[aria-label*="Shorts"]) {
+  display: none !important;
+}
+
+
+/* Channel tab */
+ytd-grid-video-renderer:has(a[href*="/shorts/"]) {
+  display: none !important;
+}
+
+/* Channel Home */
+.ytd-item-section-renderer.style-scope>.ytd-reel-shelf-renderer.style-scope {
+  display: none !important;
+}
+
+/* Sidebar */
+ytd-guide-entry-renderer:has(a[title="Shorts"]) {
+  display: none !important;
+}
+
+/* Mini Sidebar */
+ytd-mini-guide-entry-renderer:has(a[href*="/shorts"]) {
+  display: none !important;
+}
+
+/* Home */
+#content>.ytd-rich-section-renderer.style-scope {
+  display: none !important;
+}
+
+/* Filtering Search */
+yt-chip-cloud-chip-renderer:has([title="Shorts"]) {
+  display: none !important;
+}
