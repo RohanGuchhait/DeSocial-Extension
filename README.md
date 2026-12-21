@@ -2,6 +2,9 @@
 
 An open-source, distraction-free browser extension for YouTube on both Desktop (`www.youtube.com`) and Mobile (`m.youtube.com`) with built-in Distraction filters, YouTube Content Blocker, Clean Thumbnails, and Interface Customization.
 
+[![Firefox Add-ons](https://img.shields.io/badge/Firefox-Add--ons-FF7139?style=for-the-badge&logo=firefoxbrowser&logoColor=white)](https://addons.mozilla.org/en-US/firefox/addon/desocial/)
+[![Microsoft Edge Add-ons](https://img.shields.io/badge/Microsoft%20Edge-Add--ons-0078D7?style=for-the-badge&logo=microsoftedge&logoColor=white)](https://microsoftedge.microsoft.com/addons/detail/desocial-block-youtube-/pohhcbebkdiinggldljhobelceefjedg)
+
 ---
 
 ## Features
@@ -21,13 +24,17 @@ An open-source, distraction-free browser extension for YouTube on both Desktop (
 
 ## Installation
 
-### Chrome, Brave, Edge & Opera (Manifest V3)
+### Browser Stores
+- **Firefox**: [Install from Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/desocial/)
+- **Microsoft Edge**: [Install from Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/desocial-block-youtube-/pohhcbebkdiinggldljhobelceefjedg)
+
+### Manual Installation — Chrome, Brave, Edge & Opera (Manifest V3)
 1. Clone or download this repository.
 2. Open `chrome://extensions` (or `brave://extensions` / `edge://extensions`).
 3. Enable **Developer mode** in the top-right corner.
 4. Click **Load unpacked** and select this directory.
 
-### Firefox (Manifest V3, Firefox 128+)
+### Manual Installation — Firefox (Manifest V3, Firefox 128+)
 1. Run `.\package.ps1` to generate `dist/desocial-firefox.zip` (or swap `manifest.firefox.json` in place of `manifest.json`).
 2. Open `about:debugging#/runtime/this-firefox`.
 3. Click **Load Temporary Add-on...** and select `dist/desocial-firefox.zip` (or `manifest.json`).
